@@ -1,7 +1,7 @@
 {
   "name": "virtuhome-server",
   "version": "1.0.0",
-  "description": "Backend API for VirtuHome",
+  "description": "Backend API for VirtuHome - 360° Virtual Tour Platform",
   "main": "index.js",
   "author": "VirtuHome Team",
   "scripts": {

@@ -1,6 +1,6 @@
 # VirtuHome
 
-VirtuHome is a powerful virtual tour creation platform designed to help real estate agents and property managers create interactive 360-degree virtual tours for properties.
+A modern MERN stack platform for creating interactive 360° virtual property tours.
 
 ## Features
 

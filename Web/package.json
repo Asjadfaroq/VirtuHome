@@ -2,7 +2,7 @@
   "name": "virtuhome-client",
   "private": true,
   "version": "1.0.0",
-  "description": "Frontend for VirtuHome - Virtual Tour Creator",
+  "description": "Frontend for VirtuHome - Interactive 360° Tour Creator",
   "author": "VirtuHome Team",
   "license": "ISC",
   "type": "module",

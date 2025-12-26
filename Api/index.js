@@ -30,6 +30,27 @@ cloudinary.config({
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
+// Mongoose schema
+const propertySchema = new mongoose.Schema({
+  rooms: Number,
+  bathrooms: Number,
+  area: String,
+  address: String,
+  images: [{ name: String, url: String }],
+  hotspots: [{ pitch: Number, yaw: Number, name: String, linkedImage: String }],
+});
+
+const Property = mongoose.model("Property", propertySchema);
+
+const hotspotSchema = new mongoose.Schema({
+  pitch: Number,
+  yaw: Number,
+  text: String,
+  image: String, // To associate the hotspot with a specific image
+});
+
+const Hotspot = mongoose.model("Hotspot", hotspotSchema);
+
 // Start the server
 app.listen(5000, () => {
   console.log("Server is running on http://localhost:5000");

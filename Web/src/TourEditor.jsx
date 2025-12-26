@@ -157,6 +157,33 @@ const TourEditor = () => {
           <Button onClick={handleNext}>Next</Button>
         </div>
       )}
+
+      {/* Step 2: Image Upload */}
+      {activeStep === 1 && (
+        <div>
+          <Typography variant="h6">Upload 360° Images</Typography>
+          <input type="file" accept="image/*" onChange={handleImageUpload} />
+          {images.map((img, idx) => (
+            <div key={idx}>
+              <img
+                src={img.url}
+                alt={`Preview ${idx}`}
+                style={{ width: "100px", margin: "5px" }}
+              />
+              <TextField
+                label="Image Name"
+                value={img.name}
+                onChange={(e) => handleImageNameChange(idx, e.target.value)}
+                fullWidth
+              />
+            </div>
+          ))}
+          <Button onClick={handleBack}>Back</Button>
+          <Button onClick={handleNext} disabled={images.length === 0}>
+            Next
+          </Button>
+        </div>
+      )}
     </div>
   );
 };

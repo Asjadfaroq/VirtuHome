@@ -47,6 +47,10 @@ The project is built using the MERN stack:
    - **Web**: http://localhost:5173
    - **Api**: http://localhost:5000
 
+## Contributing
+
+Contributions are welcome! Please fork the repository and submit a pull request.
+
 ## License
 
 This project is licensed under the ISC License.

@@ -11,9 +11,119 @@ import {
 import { Pannellum } from "pannellum-react";
 
 const TourEditor = () => {
+  const [activeStep, setActiveStep] = useState(0);
+  const [formData, setFormData] = useState({
+    rooms: "",
+    bathrooms: "",
+    area: "",
+    address: "",
+  });
+  const [images, setImages] = useState([]);
+  const [currentImage, setCurrentImage] = useState(null);
+  const [hotspots, setHotspots] = useState([]);
+  const [hotspotData, setHotspotData] = useState({
+    name: "",
+    linkedImage: "",
+    pitch: "",
+    yaw: "",
+  });
+  const [pitchYaw, setPitchYaw] = useState({ pitch: 10, yaw: 180 });
+  const panoramaRef = useRef(null);
+  let viewerInstance = null;
+
+  useEffect(() => {
+    if (panoramaRef.current) {
+      // Get the Pannellum viewer instance
+      viewerInstance = panoramaRef.current.getViewer();
+      if (viewerInstance) {
+        const handleMouseMove = () => {
+          setPitchYaw({
+            pitch: viewerInstance.getPitch().toFixed(2),
+            yaw: viewerInstance.getYaw().toFixed(2),
+          });
+        };
+
+        // Attach event listener directly to the Pannellum viewer
+        viewerInstance.on("mousemove", handleMouseMove);
+
+        // Clean up event listener on component unmount
+        return () => {
+          viewerInstance.off("mousemove", handleMouseMove);
+        };
+      }
+    }
+  }, []);
+
+  const handleNext = () => setActiveStep((prev) => prev + 1);
+  const handleBack = () => setActiveStep((prev) => prev - 1);
+
+  const handleFormChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const newImage = {
+        file,
+        name: "",
+        url: URL.createObjectURL(file),
+      };
+      setImages([...images, newImage]);
+    }
+  };
+
+  const handleImageNameChange = (idx, name) => {
+    const updatedImages = [...images];
+    updatedImages[idx].name = name;
+    setImages(updatedImages);
+  };
+
+  const handleImageSelection = (image) => {
+    setCurrentImage(image);
+    setHotspots([]); // Reset hotspots when a new image is selected
+  };
+
+  const handlePannellumClick = (evt) => {
+    const { pitch, yaw } = evt;
+    setHotspotData({ ...hotspotData, pitch, yaw });
+  };
+
+  const handleHotspotAdd = () => {
+    if (
+      hotspotData.name &&
+      hotspotData.linkedImage &&
+      hotspotData.pitch &&
+      hotspotData.yaw
+    ) {
+      setHotspots([
+        ...hotspots,
+        {
+          name: hotspotData.name,
+          linkedImage: hotspotData.linkedImage,
+          pitch: parseFloat(hotspotData.pitch),
+          yaw: parseFloat(hotspotData.yaw),
+        },
+      ]);
+      setHotspotData({ name: "", linkedImage: "", pitch: "", yaw: "" });
+    } else {
+      alert("Please fill in all hotspot fields");
+    }
+  };
+
   return (
     <div>
-        <Typography variant="h4">Tour Editor</Typography>
+      <Stepper activeStep={activeStep}>
+        <Step key="Details">
+          <StepLabel>Property Details</StepLabel>
+        </Step>
+        <Step key="Images">
+          <StepLabel>Add 360° Images</StepLabel>
+        </Step>
+        <Step key="Hotspots">
+          <StepLabel>Add Hotspots</StepLabel>
+        </Step>
+      </Stepper>
     </div>
   );
 };

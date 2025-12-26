@@ -82,6 +82,7 @@ const TourEditor = () => {
   const handleImageSelection = (image) => {
     setCurrentImage(image);
     setHotspots([]); // Reset hotspots when a new image is selected
+    // Note: In a real app we might load existing hotspots here
   };
 
   const handlePannellumClick = (evt) => {
@@ -124,6 +125,38 @@ const TourEditor = () => {
           <StepLabel>Add Hotspots</StepLabel>
         </Step>
       </Stepper>
+
+      {/* Step 1: Property Details */}
+      {activeStep === 0 && (
+        <div>
+          <Typography variant="h6">Enter Property Details</Typography>
+          <TextField
+            label="Number of Rooms"
+            name="rooms"
+            onChange={handleFormChange}
+            fullWidth
+          />
+          <TextField
+            label="Number of Bathrooms"
+            name="bathrooms"
+            onChange={handleFormChange}
+            fullWidth
+          />
+          <TextField
+            label="Area"
+            name="area"
+            onChange={handleFormChange}
+            fullWidth
+          />
+          <TextField
+            label="Address"
+            name="address"
+            onChange={handleFormChange}
+            fullWidth
+          />
+          <Button onClick={handleNext}>Next</Button>
+        </div>
+      )}
     </div>
   );
 };

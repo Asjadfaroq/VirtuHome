@@ -1,9 +1,10 @@
 import React from "react";
+import TourEditor from "./TourEditor";
 
 const App = () => {
   return (
     <>
-      <h1>VirtuHome</h1>
+      <TourEditor />
     </>
   );
 };

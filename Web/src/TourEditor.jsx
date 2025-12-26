@@ -10,7 +10,7 @@ import {
 } from "@mui/material";
 import { Pannellum } from "pannellum-react";
 
-const TourEditor = () => {
+const PropertyForm = () => {
   const [activeStep, setActiveStep] = useState(0);
   const [formData, setFormData] = useState({
     rooms: "",
@@ -82,7 +82,6 @@ const TourEditor = () => {
   const handleImageSelection = (image) => {
     setCurrentImage(image);
     setHotspots([]); // Reset hotspots when a new image is selected
-    // Note: In a real app we might load existing hotspots here
   };
 
   const handlePannellumClick = (evt) => {
@@ -182,6 +181,111 @@ const TourEditor = () => {
           <Button onClick={handleNext} disabled={images.length === 0}>
             Next
           </Button>
+        </div>
+      )}
+
+      {/* Step 3: Add Hotspots */}
+      {activeStep === 2 && (
+        <div>
+          <Typography variant="h6">Add Hotspots</Typography>
+          {images.map((img, idx) => (
+            <Button key={idx} onClick={() => handleImageSelection(img)}>
+              View {img.name}
+            </Button>
+          ))}
+          {currentImage && (
+            <div>
+              <Pannellum
+                ref={panoramaRef}
+                id="panorama"
+                width="100%"
+                height="500px"
+                image={currentImage.url}
+                pitch={pitchYaw.pitch}
+                yaw={pitchYaw.yaw}
+                hfov={110}
+                autoLoad
+                onDoubleClick={handlePannellumClick}
+              >
+                {hotspots.map((hotspot, index) => (
+                  <Pannellum.Hotspot
+                    key={index}
+                    type="info"
+                    pitch={hotspot.pitch}
+                    yaw={hotspot.yaw}
+                    text={hotspot.name}
+                    handleClick={() =>
+                      alert(`Clicked on hotspot: ${hotspot.name}`)
+                    }
+                  />
+                ))}
+              </Pannellum>
+              <div
+                style={{
+                  position: "absolute",
+                  top: "10px",
+                  left: "10px",
+                  background: "rgba(255, 255, 255, 0.8)",
+                  padding: "5px",
+                  borderRadius: "4px",
+                }}
+              >
+                Pitch: {pitchYaw.pitch}°, Yaw: {pitchYaw.yaw}°
+              </div>
+              <Typography variant="h6" style={{ marginTop: "20px" }}>
+                Add Hotspot for {currentImage.name}
+              </Typography>
+              <TextField
+                label="Hotspot Name"
+                value={hotspotData.name}
+                onChange={(e) =>
+                  setHotspotData({ ...hotspotData, name: e.target.value })
+                }
+                fullWidth
+              />
+              <TextField
+                select
+                label="Linked Image"
+                value={hotspotData.linkedImage}
+                onChange={(e) =>
+                  setHotspotData({
+                    ...hotspotData,
+                    linkedImage: e.target.value,
+                  })
+                }
+                fullWidth
+              >
+                {images.map((img, idx) => (
+                  <MenuItem key={idx} value={img.name}>
+                    {img.name}
+                  </MenuItem>
+                ))}
+              </TextField>
+              <TextField
+                label="Pitch"
+                type="number"
+                value={hotspotData.pitch}
+                onChange={(e) =>
+                  setHotspotData({ ...hotspotData, pitch: e.target.value })
+                }
+                fullWidth
+              />
+              <TextField
+                label="Yaw"
+                type="number"
+                value={hotspotData.yaw}
+                onChange={(e) =>
+                  setHotspotData({ ...hotspotData, yaw: e.target.value })
+                }
+                fullWidth
+              />
+              <Button onClick={handleHotspotAdd} style={{ marginTop: "10px" }}>
+                Add Hotspot
+              </Button>
+            </div>
+          )}
+          <Button onClick={handleBack}>Back</Button>
+          <Button onClick={handleNext}>Finish</Button>
         </div>
       )}
     </div>
